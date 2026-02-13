@@ -1,6 +1,9 @@
 /**
  * Framework loader service for caching and accessing NIST CSF 2.0 data
  */
+import { fileURLToPath } from 'url';
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 import { readFileSync } from 'fs';
 import path from 'path';
@@ -25,7 +28,7 @@ export class FrameworkLoader {
   private implementationExamplesCache: Map<string, BaseCSFElement[]> = new Map();
 
   constructor(jsonPath?: string) {
-    this.jsonPath = jsonPath || path.join(process.cwd(), 'data/csf-2.0-framework.json');
+    this.jsonPath = jsonPath || path.join(__dirname, '../../data/csf-2.0-framework.json');
   }
 
   /**
